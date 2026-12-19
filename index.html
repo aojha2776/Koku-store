@@ -3,518 +3,716 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KOKU STORE | RDP, VPS & Live Streaming</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>KOKU STORE | KOKU IS LIVE — RDP, VPS & Live Streaming</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
+    :root {
+      --bg-0: #0c0907;
+      --bg-1: #16110c;
+      --card: rgba(29, 22, 15, 0.86);
+      --card-hover: rgba(40, 30, 20, 0.96);
+      --border: rgba(217, 167, 96, 0.22);
+      --border-strong: rgba(245, 194, 107, 0.55);
+      --gold: #eab356;
+      --gold-bright: #ffd37a;
+      --text: #f7f1e7;
+      --muted: #b9aa96;
+      --wp: #22c55e;
+      --snap: #fde047;
     }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+
     body {
-      background: radial-gradient(circle at top left, #1b0036, #070914 50%, #001f2b 100%);
-      color: #ffffff;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(234, 179, 86, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(194, 112, 42, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 211, 122, 0.08), transparent 45%),
+        linear-gradient(180deg, #0c0907 0%, #140f0b 52%, #0a0806 100%);
+      color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Animated Glow Background Orbs */
-    .bg-glow {
+    /* Ambient Glow Layer */
+    .aura {
       position: fixed;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      filter: blur(120px);
-      z-index: -1;
-      opacity: 0.45;
-      animation: float 8s infinite alternate ease-in-out;
-    }
-    .glow-1 { top: -80px; left: -80px; background: #a855f7; }
-    .glow-2 { bottom: -100px; right: -80px; background: #06b6d4; animation-delay: 2s; }
-
-    @keyframes float {
-      0% { transform: translateY(0px) scale(1); }
-      100% { transform: translateY(30px) scale(1.1); }
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(600px circle at var(--mx, 50%) var(--my, 20%), rgba(234, 179, 86, 0.11), transparent 60%);
     }
 
-    /* Navbar */
+    /* Top Announcement Strip */
+    .topbar-note {
+      position: relative;
+      z-index: 30;
+      background: linear-gradient(90deg, rgba(234,179,86,0.14), rgba(255,211,122,0.06), rgba(234,179,86,0.14));
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.3px;
+    }
+
+    /* Header */
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 8%;
-      background: rgba(10, 12, 28, 0.75);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       position: sticky;
       top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #00f2fe, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 1px;
-    }
-
-    .live-badge {
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-      border: 1px solid #4ade80;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 60px 20px 30px;
-    }
-
-    .hero h1 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      text-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, #facc15, #f97316);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: #cbd5e1;
-      font-size: 1rem;
-      max-width: 620px;
-      margin: 0 auto 25px;
-    }
-
-    .hero-btns {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: 0.3s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-wp {
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #fff;
-      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
-    }
-
-    .btn-snap {
-      background: linear-gradient(135deg, #fffc00, #facc15);
-      color: #000;
-      box-shadow: 0 4px 18px rgba(255, 252, 0, 0.3);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    /* Section Styling */
-    .container {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 20px;
-    }
-
-    .section-title {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin: 40px 0 20px;
-      padding-left: 12px;
-      border-left: 4px solid #a855f7;
+      z-index: 40;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      padding: 14px 6%;
+      background: rgba(14, 10, 7, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Grid Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.92rem;
+      color: #161009;
+      background: linear-gradient(135deg, var(--gold-bright), #c47d24);
+      box-shadow: 0 0 24px rgba(234, 179, 86, 0.32);
+    }
+    .brand-title { font-size: 1.02rem; font-weight: 800; color: var(--text); letter-spacing: 0.6px; }
+    .brand-sub { font-size: 0.72rem; color: var(--gold); font-weight: 600; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .pill-live {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      color: #86efac; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .menu-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--gold-bright);
+      font-size: 1.15rem; cursor: pointer;
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      transition: 0.3s ease;
-      position: relative;
-      overflow: hidden;
+    /* Mobile Drawer */
+    .drawer {
+      display: none; position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
     }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: #a855f7;
-      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.25);
+    .drawer.open { display: flex; justify-content: flex-end; }
+    .drawer-panel {
+      width: 280px; height: 100%; background: #140f0b; border-left: 1px solid var(--border);
+      padding: 24px; display: flex; flex-direction: column; gap: 14px;
     }
-
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 6px;
-      color: #f8fafc;
+    .drawer-panel a {
+      color: var(--text); text-decoration: none; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid transparent; font-weight: 600;
     }
+    .drawer-panel a:hover { border-color: var(--border); background: rgba(234,179,86,0.08); }
 
-    .card .spec {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      margin-bottom: 15px;
-    }
+    /* Container */
+    .wrap { position: relative; z-index: 10; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    .card .price {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #38bdf8;
+    /* Hero */
+    .hero { padding: 44px 0 24px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(234, 179, 86, 0.1); border: 1px solid var(--border);
+      color: var(--gold-bright); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.8px;
       margin-bottom: 18px;
     }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.6px; }
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold), #f59e0b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); max-width: 640px; margin: 16px 0 24px; line-height: 1.65; font-size: 0.98rem; }
 
-    .card-actions {
-      display: flex;
-      gap: 10px;
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; border: none; cursor: pointer; transition: 0.22s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), #c98226);
+      color: #161009; box-shadow: 0 10px 26px rgba(234, 179, 86, 0.26);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-wp { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+    .btn-snap { background: linear-gradient(135deg, #fde047, #eab308); color: #161009; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 0.85rem; }
+
+    /* Highlight Pillars (inspired by video_2 node cards) */
+    .pillars {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px; margin: 28px 0 12px;
+    }
+    .pillar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 18px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      font-weight: 600; font-size: 0.9rem;
+    }
+    .pillar span { color: var(--gold-bright); letter-spacing: 2px; }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 38px;
+    }
+    @media (min-width: 720px) { .metrics { grid-template-columns: repeat(4, 1fr); } }
+    .metric {
+      background: rgba(20, 15, 11, 0.8); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; text-align: center;
+    }
+    .metric strong { display: block; font-size: 1.35rem; color: var(--gold-bright); margin-bottom: 4px; }
+    .metric small { color: var(--muted); font-size: 0.82rem; }
+
+    /* Section Headings */
+    .sec-head { margin: 44px 0 18px; }
+    .sec-head .kicker { color: var(--gold); font-size: 0.76rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .sec-head h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 800; margin-top: 4px; }
+    .sec-head p { color: var(--muted); margin-top: 6px; font-size: 0.94rem; }
+
+    /* Category Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .tab {
+      padding: 10px 16px; border-radius: 11px;
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: 0.2s;
+    }
+    .tab.active, .tab:hover {
+      color: #161009; border-color: var(--gold-bright);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
     }
 
-    .order-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #22c55e, #16a34a);
-      color: white;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: 0.3s;
+    /* Plans Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .plan-card {
+      position: relative;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; display: flex; flex-direction: column;
+      transition: 0.25s ease;
+    }
+    .plan-card:hover {
+      background: var(--card-hover); border-color: var(--border-strong);
+      transform: translateY(-4px); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+    .tag {
+      position: absolute; top: 16px; right: 16px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+      color: #161009; background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    }
+    .cat-label { font-size: 0.74rem; color: var(--gold); font-weight: 700; letter-spacing: 0.7px; }
+    .plan-title { font-size: 1.55rem; font-weight: 800; margin-top: 6px; }
+    .plan-spec { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .price-box { margin: 18px 0 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .price-main { font-size: 2.15rem; font-weight: 800; color: var(--gold-bright); }
+    .price-sub { font-size: 0.82rem; color: var(--muted); }
+    .features { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; font-size: 0.9rem; color: #e7decb; }
+    .features li::before { content: "✓ "; color: var(--gold-bright); font-weight: 800; }
+    .card-btns { margin-top: auto; display: flex; gap: 10px; }
+    .order-now {
+      flex: 1; padding: 13px; border-radius: 12px; border: none; cursor: pointer;
+      font-weight: 800; font-size: 0.88rem; letter-spacing: 0.5px; color: #161009;
+      background: linear-gradient(135deg, var(--gold-bright), #c98226);
+    }
+    .snap-btn {
+      padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(253, 224, 71, 0.14); color: var(--snap); font-weight: 800; cursor: pointer;
     }
 
-    .order-btn:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+    /* Steps & Advantage */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .step-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
     }
+    .step-num { color: var(--gold); font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; }
+    .step-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .step-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
 
-    .snap-mini-btn {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #fffc00, #facc15);
-      color: #000;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      transition: 0.3s;
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--text);
+      padding: 18px 20px; text-align: left; font-size: 0.98rem; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
+    .faq-a { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .faq-item.open .faq-a { display: block; }
 
-    .snap-mini-btn:hover {
-      filter: brightness(1.06);
+    /* Recommendation Banner */
+    .rec-box {
+      margin: 46px 0; padding: 34px 24px; text-align: center;
+      border-radius: 22px; background: linear-gradient(145deg, rgba(44,32,20,0.92), rgba(18,13,9,0.95));
+      border: 1px solid var(--border-strong);
     }
+    .rec-box h2 { font-size: 1.85rem; margin-bottom: 10px; }
+    .rec-box p { color: var(--muted); max-width: 560px; margin: 0 auto 20px; }
 
-    /* Contact Box */
-    .contact-box {
-      margin: 50px auto;
-      padding: 35px 25px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-    }
-
-    .contact-box h2 {
-      margin-bottom: 10px;
-      font-size: 1.8rem;
-    }
-
-    .contact-box p {
-      color: #cbd5e1;
-      margin-bottom: 20px;
-    }
-
-    /* Order History Toggle */
-    .admin-section {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .admin-toggle {
-      background: transparent;
-      color: #94a3b8;
-      border: 1px solid #334155;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    #orderLogs {
-      display: none;
-      max-width: 740px;
-      margin: 15px auto 0;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 15px;
-      text-align: left;
-      font-size: 0.85rem;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      border: 1px solid #4ade80;
-      color: #e2e8f0;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      display: none;
-      z-index: 999;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-
+    /* Footer */
     footer {
-      text-align: center;
-      padding: 20px;
-      color: #64748b;
-      font-size: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--border); background: rgba(9, 7, 5, 0.92);
+      padding: 40px 0 26px; margin-top: 40px;
+    }
+    .foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; }
+    .foot-grid h4 { color: var(--gold-bright); margin-bottom: 10px; font-size: 0.95rem; }
+    .foot-grid a, .foot-grid p { display: block; color: var(--muted); text-decoration: none; font-size: 0.88rem; margin-bottom: 7px; }
+    .foot-bottom {
+      margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      color: var(--muted); font-size: 0.82rem;
+    }
+
+    /* Floating WhatsApp Button */
+    .float-wp {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 999px; text-decoration: none;
+      background: var(--wp); color: #fff; font-weight: 800; font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35);
+    }
+
+    /* Order Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 90;
+      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(7px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      position: relative; width: 100%; max-width: 470px;
+      background: #17120d; border: 1px solid var(--border-strong);
+      border-radius: 20px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px; background: none; border: none;
+      color: var(--muted); font-size: 1.5rem; cursor: pointer;
+    }
+    .modal-summary {
+      margin: 14px 0 18px; padding: 14px; border-radius: 12px;
+      background: rgba(234, 179, 86, 0.1); border: 1px solid var(--border);
+      font-size: 0.92rem; line-height: 1.5;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      background: #0e0b08; border: 1px solid var(--border); color: var(--text); outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--gold-bright); }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+    .logs-box {
+      display: none; margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: #0e0b08; border: 1px solid var(--border); font-size: 0.84rem;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 120;
+      background: #17120d; color: var(--gold-bright); border: 1px solid var(--border-strong);
+      padding: 10px 18px; border-radius: 10px; font-size: 0.86rem; display: none;
     }
   </style>
 </head>
 <body>
+  <div class="aura" id="aura"></div>
+  <div class="topbar-note">⚡ KOKU IS LIVE • Instant RDP, VPS Cloud & 24/7 Live Streaming Fulfillment</div>
 
-  <div class="bg-glow glow-1"></div>
-  <div class="bg-glow glow-2"></div>
-
-  <!-- Navbar -->
   <header>
-    <div class="logo">KOKU STORE</div>
-    <div class="live-badge">● KOKU IS LIVE</div>
+    <a class="brand" href="#top">
+      <div class="brand-badge">KS</div>
+      <div>
+        <div class="brand-title">KOKU STORE</div>
+        <div class="brand-sub">KOKU IS LIVE</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <span class="pill-live">● LIVE NOW</span>
+      <button class="menu-btn" type="button" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
+    </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <h1><span>KOKU IS LIVE</span> 🔥</h1>
-    <p>Fastest Premium RDP, VPS Cloud & 24/7 Live Streaming Services. Order par tap karte hi automated fulfillment form seedha WhatsApp par open hoga.</p>
-    <div class="hero-btns">
-      <a href="https://wa.me/917413045292" target="_blank" class="btn btn-wp">💬 WhatsApp Now</a>
-      <a href="https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US" target="_blank" class="btn btn-snap">👻 Add on Snapchat</a>
-    </div>
-  </section>
-
-  <div class="container">
-
-    <!-- PREMIUM RDP -->
-    <h2 class="section-title">⚡ PREMIUM RDP</h2>
-    <div class="grid" id="rdpGrid"></div>
-
-    <!-- VPS CLOUD -->
-    <h2 class="section-title">☁️ VPS CLOUD</h2>
-    <div class="grid" id="vpsGrid"></div>
-
-    <!-- LIVE STREAMING SERVICE -->
-    <h2 class="section-title">🎥 LIVE STREAMING SERVICE</h2>
-    <div class="grid" id="liveGrid"></div>
-
-    <!-- Contact Section -->
-    <div class="contact-box">
-      <h2>Need Help or Custom Order?</h2>
-      <p>Direct contact karein WhatsApp ya Snapchat par — Fast Reply Guarantee!</p>
-      <div class="hero-btns">
-        <a href="https://wa.me/917413045292" target="_blank" class="btn btn-wp">💬 Contact on WhatsApp</a>
-        <a href="https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US" target="_blank" class="btn btn-snap">👻 Contact on Snapchat</a>
+  <div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="color:var(--gold-bright);">KOKU STORE</strong>
+        <button class="menu-btn" onclick="toggleDrawer(false)">✕</button>
       </div>
+      <a href="#plans" onclick="toggleDrawer(false)">Hosting & Live Plans</a>
+      <a href="#steps" onclick="toggleDrawer(false)">Simple Ordering</a>
+      <a href="#faq" onclick="toggleDrawer(false)">FAQ</a>
+      <a href="https://wa.me/917413045292" target="_blank">WhatsApp Direct</a>
+      <a href="https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US" target="_blank">Snapchat Direct</a>
     </div>
-
-    <!-- Local Order Tracker -->
-    <div class="admin-section">
-      <button class="admin-toggle" onclick="toggleLogs()">📋 View Saved Orders (This Browser)</button>
-      <div id="orderLogs"></div>
-    </div>
-
   </div>
 
-  <div class="toast" id="toast"></div>
+  <main class="wrap" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">● CLOUD SERVERS & LIVE STREAMS • BUILT FOR SPEED</div>
+      <h1>Power Your Desk With <span class="accent">KOKU STORE</span></h1>
+      <p>High-performance Premium RDP, VPS Cloud, aur 24/7 Live Streaming setups transparent INR pricing ke saath. Plan chuniye, form bhariye, aur seedha WhatsApp ya Snapchat par instant fulfillment paaiye.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#plans">Explore All Plans →</a>
+        <a class="btn btn-outline" href="https://wa.me/917413045292" target="_blank">Talk on WhatsApp</a>
+        <a class="btn btn-snap" href="https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US" target="_blank">👻 Snapchat</a>
+      </div>
+      <div class="trust-strip">
+        <span>✓ Transparent ₹ Pricing</span>
+        <span>✓ Direct WP & Snap Orders</span>
+        <span>✓ Fast Setup Support</span>
+      </div>
+    </section>
+
+    <!-- Pillars -->
+    <section class="pillars">
+      <div class="pillar">KOKU NODE 01 <span>•••</span></div>
+      <div class="pillar">LOW-LATENCY RDP <span>•••</span></div>
+      <div class="pillar">24/7 STREAM ENGINE <span>•••</span></div>
+      <div class="pillar">DIRECT SUPPORT <span>•••</span></div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="metrics">
+      <div class="metric"><strong>24/7</strong><small>Support Enquiry</small></div>
+      <div class="metric"><strong>NVMe</strong><small>Fast Storage Ready</small></div>
+      <div class="metric"><strong>3+8</strong><small>Server & Live Tiers</small></div>
+      <div class="metric"><strong>Instant</strong><small>WP / Snap Order Flow</small></div>
+    </section>
+
+    <!-- Plans Section -->
+    <section id="plans">
+      <div class="sec-head">
+        <div class="kicker">Find Your Perfect Setup</div>
+        <h2>KOKU IS LIVE — Plans & Rates</h2>
+        <p>Category tab chuniye aur kisi bhi plan par Order dabakar fulfillment form bhejiye.</p>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="ALL">All Plans (14)</button>
+        <button class="tab" data-cat="PREMIUM RDP">Premium RDP</button>
+        <button class="tab" data-cat="VPS CLOUD">VPS Cloud</button>
+        <button class="tab" data-cat="LIVE STREAMING SERVICE">Live Streaming Service</button>
+      </div>
+
+      <div class="grid" id="plansGrid"></div>
+    </section>
+
+    <!-- Advantage -->
+    <section>
+      <div class="sec-head">
+        <div class="kicker">The KOKU Advantage</div>
+        <h2>Setup Made Straightforward</h2>
+        <p>Clear configurations, direct order modal, aur fast assistance jab aapko zaroorat ho.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">⚡ FAST</div>
+          <h3>Performance Focused</h3>
+          <p>CPU, RAM, aur stream category ke hisaab se clean configurations.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">🔒 SAFE</div>
+          <h3>Security Conscious</h3>
+          <p>Server access aur credentials private chat ke zariye share kiye jaate hain.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">💬 DIRECT</div>
+          <h3>WhatsApp & Snapchat</h3>
+          <p>Har order detail auto-formatted message ke saath open hoti hai.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">🎛️ FLEXIBLE</div>
+          <h3>RDP + VPS + Live</h3>
+          <p>Remote desktop, cloud nodes, aur themed live streams ek hi jagah.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Steps -->
+    <section id="steps">
+      <div class="sec-head">
+        <div class="kicker">Simple Ordering</div>
+        <h2>Get Started in Four Steps</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">STEP 01</div><h3>Choose a Plan</h3><p>RDP, VPS Cloud, ya Live Streaming mein se apna plan select karein.</p></div>
+        <div class="step-card"><div class="step-num">STEP 02</div><h3>Fill Order Form</h3><p>Naam, WhatsApp/Snapchat ID, aur notes popup mein daalein.</p></div>
+        <div class="step-card"><div class="step-num">STEP 03</div><h3>Pay & Share UTR</h3><p>UPI/QR payment karke reference ya screenshot chat mein bhejein.</p></div>
+        <div class="step-card"><div class="step-num">STEP 04</div><h3>Instant Delivery</h3><p>Confirmation ke baad server details ya stream live setup milega.</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head">
+        <div class="kicker">Need To Know</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">Kaun-kaun si categories available hain? <span>+</span></button>
+          <div class="faq-a">KOKU STORE par Premium RDP (8GB/16GB/32GB), VPS Cloud (8GB/16GB/32GB), aur 8 Live Streaming Service plans available hain.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Order kaise place hota hai? <span>+</span></button>
+          <div class="faq-a">Kisi bhi plan ke Order button par tap karein, details bharein, aur WhatsApp ya Snapchat par pre-filled fulfillment message bhej dein.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Kya payment automatically verify hota hai? <span>+</span></button>
+          <div class="faq-a">Nahi, starting setup mein manual payment/UTR confirmation ke baad fulfillment kiya jaata hai.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Order history kahan check kar sakte hain? <span>+</span></button>
+          <div class="faq-a">Neeche footer mein Local Order Logs button se is browser ke orders dikhenge, aur Formspree endpoint lagane par email/dashboard mein bhi record aayega.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommendation Box -->
+    <section class="rec-box">
+      <h2>Need a Custom Server or Live Setup?</h2>
+      <p>Apni requirement share karein — direct WhatsApp ya Snapchat par fast reply milega.</p>
+      <div class="cta-row" style="justify-content:center;margin-bottom:0;">
+        <a class="btn btn-wp" href="https://wa.me/917413045292" target="_blank">Chat on WhatsApp →</a>
+        <a class="btn btn-snap" href="https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US" target="_blank">👻 Open Snapchat</a>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    © 2026 KOKU STORE • All Rights Reserved
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h4>KOKU STORE</h4>
+          <p>Premium RDP, VPS Cloud & 24/7 Live Streaming setups with direct chat fulfillment.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="#plans">Hosting & Live Plans</a>
+          <a href="#steps">How It Works</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="https://wa.me/917413045292" target="_blank">WhatsApp: +91 74130 45292</a>
+          <a href="https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US" target="_blank">Snapchat: koku.1136</a>
+          <button class="btn-outline" style="margin-top:8px;padding:7px 12px;border-radius:8px;cursor:pointer;" onclick="toggleLogs()">📋 Local Order Logs</button>
+        </div>
+      </div>
+      <div class="logs-box" id="logsBox"></div>
+      <div class="foot-bottom">
+        <span>© 2026 KOKU STORE • All Rights Reserved</span>
+        <span>KOKU IS LIVE</span>
+      </div>
+    </div>
   </footer>
+
+  <a class="float-wp" href="https://wa.me/917413045292" target="_blank">💬 WhatsApp</a>
+  <div class="toast" id="toast"></div>
+
+  <!-- Order Modal (SKH VPS CLOUD style flow + direct WP/Snap) -->
+  <div class="modal-backdrop" id="orderModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModal()">✕</button>
+      <div class="kicker" style="color:var(--gold);font-size:0.75rem;font-weight:700;letter-spacing:1px;">COMPLETE YOUR ORDER</div>
+      <h3 style="font-size:1.35rem;margin-top:4px;">KOKU STORE Fulfillment</h3>
+      <div class="modal-summary" id="modalSummary"></div>
+
+      <div class="field">
+        <label for="fName">Full Name</label>
+        <input id="fName" type="text" placeholder="Enter your name" />
+      </div>
+      <div class="field">
+        <label for="fContact">WhatsApp / Snapchat Handle</label>
+        <input id="fContact" type="text" placeholder="e.g. 91xxxxxxxxxx or @koku" />
+      </div>
+      <div class="field">
+        <label for="fNotes">OS, UTR / Payment Ref, or Stream Notes (optional)</label>
+        <textarea id="fNotes" rows="2" placeholder="Any special requirement..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-wp" type="button" onclick="submitOrder('WhatsApp')">Continue & Send on WhatsApp →</button>
+        <button class="btn btn-snap" type="button" onclick="submitOrder('Snapchat')">👻 Copy Details & Open Snapchat</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const WP_PHONE = "917413045292";
     const SNAP_URL = "https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US";
-    // Optional: apna Formspree endpoint yahan daalein taaki order email/dashboard par bhi log ho
+    // Optional: apna Formspree endpoint yahan paste karein taaki orders email/dashboard mein bhi aayein
     const FORMSPREE_ENDPOINT = "";
 
-    const plans = {
-      rdpGrid: [
-        { title: "RDP Starter", cat: "PREMIUM RDP", spec: "8GB RAM • 4 CPU Cores", price: "300₹" },
-        { title: "RDP Pro", cat: "PREMIUM RDP", spec: "16GB RAM • 6 CPU Cores", price: "400₹" },
-        { title: "RDP Ultra", cat: "PREMIUM RDP", spec: "32GB RAM • 8 CPU Cores", price: "600₹" }
-      ],
-      vpsGrid: [
-        { title: "VPS Cloud 8GB", cat: "VPS CLOUD", spec: "8GB RAM • 4 CPU Cores", price: "400₹" },
-        { title: "VPS Cloud 16GB", cat: "VPS CLOUD", spec: "16GB RAM • 6 CPU Cores", price: "599₹" },
-        { title: "VPS Cloud 32GB", cat: "VPS CLOUD", spec: "32GB RAM • 8 CPU Cores", price: "1299₹" }
-      ],
-      liveGrid: [
-        { title: "Punjabi Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "200₹" },
-        { title: "90s Hindi Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "200₹" },
-        { title: "Bhojpuri Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "200₹" },
-        { title: "Odia Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "200₹" },
-        { title: "Lofi Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "100₹" },
-        { title: "Arijit Singh Mashup Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "150₹" },
-        { title: "Birthday Party Live", cat: "LIVE STREAMING SERVICE", spec: "Custom Live Streaming Setup", price: "300₹" },
-        { title: "Masoom Sharma Live", cat: "LIVE STREAMING SERVICE", spec: "Special Live Streaming Setup", price: "500₹" }
-      ]
-    };
+    const CATALOG = [
+      { cat: "PREMIUM RDP", title: "8GB 4 CPU", spec: "Windows RDP Starter", price: "300₹", tag: "STARTER", perks: ["8GB RAM • 4 CPU", "Remote Desktop Ready", "Direct Chat Support"] },
+      { cat: "PREMIUM RDP", title: "16GB 6 CPU", spec: "Windows RDP Pro", price: "400₹", tag: "POPULAR", perks: ["16GB RAM • 6 CPU", "Smooth Multitasking", "Fast Fulfillment"] },
+      { cat: "PREMIUM RDP", title: "32GB 8 CPU", spec: "Windows RDP Ultra", price: "600₹", tag: "HEAVY", perks: ["32GB RAM • 8 CPU", "Heavy Workload Ready", "Priority Assistance"] },
 
-    function showToast(text) {
-      const el = document.getElementById("toast");
-      el.textContent = text;
-      el.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+      { cat: "VPS CLOUD", title: "8GB 4 CPU", spec: "Cloud Compute Node", price: "400₹", tag: "CLOUD", perks: ["8GB RAM • 4 CPU", "Dedicated Cloud Tier", "Flexible Setup"] },
+      { cat: "VPS CLOUD", title: "16GB 6 CPU", spec: "Cloud Compute Plus", price: "599₹", tag: "POPULAR", perks: ["16GB RAM • 6 CPU", "High Headroom", "Instant Order Flow"] },
+      { cat: "VPS CLOUD", title: "32GB 8 CPU", spec: "Cloud Compute Max", price: "1299₹", tag: "MAX", perks: ["32GB RAM • 8 CPU", "Large Scale Ready", "Direct Support"] },
+
+      { cat: "LIVE STREAMING SERVICE", title: "PUNJABI LIVE", spec: "24/7 Live Stream Setup", price: "200₹", tag: "LIVE", perks: ["Punjabi Track Queue", "Continuous Stream", "Quick Setup"] },
+      { cat: "LIVE STREAMING SERVICE", title: "90S HINDI LIVE", spec: "24/7 Live Stream Setup", price: "200₹", tag: "LIVE", perks: ["90s Retro Playlist", "Continuous Stream", "Quick Setup"] },
+      { cat: "LIVE STREAMING SERVICE", title: "BHOJPURI LIVE", spec: "24/7 Live Stream Setup", price: "200₹", tag: "LIVE", perks: ["Bhojpuri Track Queue", "Continuous Stream", "Quick Setup"] },
+      { cat: "LIVE STREAMING SERVICE", title: "ODIA LIVE", spec: "24/7 Live Stream Setup", price: "200₹", tag: "LIVE", perks: ["Odia Track Queue", "Continuous Stream", "Quick Setup"] },
+      { cat: "LIVE STREAMING SERVICE", title: "LOFI LIVE", spec: "24/7 Live Stream Setup", price: "100₹", tag: "BUDGET", perks: ["Chill Lofi Loop", "Continuous Stream", "Quick Setup"] },
+      { cat: "LIVE STREAMING SERVICE", title: "ARJIT SINGH MASHUP LIVE", spec: "24/7 Live Stream Setup", price: "150₹", tag: "TRENDING", perks: ["Mashup Audio Mix", "Continuous Stream", "Quick Setup"] },
+      { cat: "LIVE STREAMING SERVICE", title: "BIRTHDAY PARTY LIVE", spec: "Event Live Stream Setup", price: "300₹", tag: "EVENT", perks: ["Custom Celebration Flow", "Dedicated Check", "Fast Support"] },
+      { cat: "LIVE STREAMING SERVICE", title: "MASOOM SHARMA LIVE", spec: "Special Live Stream Setup", price: "500₹", tag: "SPECIAL", perks: ["Special Track Setup", "Priority Handling", "Direct Support"] }
+    ];
+
+    let selectedPlan = null;
+    let activeCategory = "ALL";
+
+    const aura = document.getElementById("aura");
+    window.addEventListener("pointermove", (e) => {
+      aura.style.setProperty("--mx", e.clientX + "px");
+      aura.style.setProperty("--my", e.clientY + "px");
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => { t.style.display = "none"; }, 2600);
     }
 
-    function createFulfillmentPayload(item, channel) {
+    function toggleDrawer(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+    }
+
+    function renderPlans() {
+      const grid = document.getElementById("plansGrid");
+      const list = activeCategory === "ALL" ? CATALOG : CATALOG.filter(p => p.cat === activeCategory);
+      grid.innerHTML = list.map((p, idx) => `
+        <article class="plan-card">
+          <span class="tag">${p.tag}</span>
+          <div class="cat-label">${p.cat}</div>
+          <h3 class="plan-title">${p.title}</h3>
+          <div class="plan-spec">${p.spec}</div>
+          <div class="price-box">
+            <div class="price-main">${p.price}</div>
+            <div class="price-sub">KOKU IS LIVE • Direct Fulfillment</div>
+          </div>
+          <ul class="features">${p.perks.map(x => `<li>${x}</li>`).join("")}</ul>
+          <div class="card-btns">
+            <button class="order-now" type="button" onclick="openModal(${idx}, '${p.cat}', '${p.title}', '${p.price}')">ORDER NOW</button>
+            <button class="snap-btn" type="button" title="Quick Snapchat Order" onclick="quickSnap('${p.cat}', '${p.title}', '${p.price}')">👻</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      renderPlans();
+    });
+
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+    });
+
+    function openModal(_, cat, title, price) {
+      selectedPlan = { cat, title, price };
+      document.getElementById("modalSummary").innerHTML =
+        `<strong>${cat} — ${title}</strong><br><span style="color:var(--gold-bright);font-weight:800;">${price}</span> • Instant Fulfillment Form`;
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function buildPayload(plan, channel, name, contact, notes) {
       const orderId = "KOKU-" + Date.now().toString().slice(-6);
       const time = new Date().toLocaleString("en-IN");
-      const payload = {
-        order_id: orderId,
-        store: "KOKU STORE",
-        channel,
-        category: item.cat,
-        plan: item.title,
-        spec: item.spec,
-        price: item.price,
-        status: "AUTO_FULFILL_REQUEST",
-        source: location.href || "github-pages",
-        time
-      };
+      const entry = { orderId, channel, cat: plan.cat, title: plan.title, price: plan.price, name, contact, notes, time };
 
-      const logs = JSON.parse(localStorage.getItem("koku_auto_orders") || "[]");
-      logs.unshift(payload);
-      localStorage.setItem("koku_auto_orders", JSON.stringify(logs));
+      const logs = JSON.parse(localStorage.getItem("koku_store_logs") || "[]");
+      logs.unshift(entry);
+      localStorage.setItem("koku_store_logs", JSON.stringify(logs));
 
       if (FORMSPREE_ENDPOINT) {
         fetch(FORMSPREE_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          body: JSON.stringify(entry),
           keepalive: true
         }).catch(() => {});
       }
 
-      const formText = [
-        "KOKU STORE - AUTO FULFILLMENT FORM",
+      const text = [
+        "KOKU STORE — ORDER FULFILLMENT",
         `Order ID: ${orderId}`,
         `Channel: ${channel}`,
-        `Category: ${item.cat}`,
-        `Plan: ${item.title} (${item.spec})`,
-        `Rate: ${item.price}`,
-        `Time: ${time}`,
-        "Customer Name: ",
-        "Payment Mode (UPI/Snap): ",
-        "Stream/Server Notes: "
+        `Category: ${plan.cat}`,
+        `Plan: ${plan.title}`,
+        `Price: ${plan.price}`,
+        `Name: ${name || "Not provided"}`,
+        `Contact: ${contact || "Not provided"}`,
+        `Notes/UTR: ${notes || "None"}`,
+        `Time: ${time}`
       ].join("\n");
 
-      return { orderId, formText };
+      return { orderId, text };
     }
 
-    function autoFulfillToWhatsApp(item) {
-      const { orderId, formText } = createFulfillmentPayload(item, "WhatsApp");
-      const waUrl = `https://wa.me/${WP_PHONE}?text=${encodeURIComponent(formText)}`;
-      showToast(`Form ready (${orderId}) — WhatsApp open ho raha hai...`);
-      window.location.href = waUrl;
+    function submitOrder(channel) {
+      if (!selectedPlan) return;
+      const name = document.getElementById("fName").value.trim();
+      const contact = document.getElementById("fContact").value.trim();
+      const notes = document.getElementById("fNotes").value.trim();
+      const { orderId, text } = buildPayload(selectedPlan, channel, name, contact, notes);
+
+      if (channel === "WhatsApp") {
+        showToast(`Order ${orderId} ready — WhatsApp khul raha hai...`);
+        window.location.href = `https://wa.me/${WP_PHONE}?text=${encodeURIComponent(text)}`;
+      } else {
+        const done = () => {
+          showToast(`Copied ${orderId} — Snapchat open ho raha hai...`);
+          window.open(SNAP_URL, "_blank");
+        };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+        else done();
+      }
+      closeModal();
     }
 
-    function autoFulfillToSnapchat(item) {
-      const { orderId, formText } = createFulfillmentPayload(item, "Snapchat");
-      const goSnap = () => {
-        showToast(`Copied (${orderId}) — Snapchat open ho raha hai...`);
+    function quickSnap(cat, title, price) {
+      const { orderId, text } = buildPayload({ cat, title, price }, "Snapchat", "", "", "");
+      const done = () => {
+        showToast(`Copied ${orderId} — Snapchat paste karein`);
         window.open(SNAP_URL, "_blank");
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(formText).then(goSnap).catch(goSnap);
-      } else {
-        goSnap();
-      }
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+      else done();
     }
 
     function toggleLogs() {
-      const box = document.getElementById("orderLogs");
-      if (box.style.display === "block") {
-        box.style.display = "none";
-        return;
-      }
-      const orders = JSON.parse(localStorage.getItem("koku_auto_orders") || "[]");
-      if (orders.length === 0) {
-        box.innerHTML = "<p style='color:#94a3b8;'>Abhi tak is browser mein koi order save nahi hua hai.</p>";
-      } else {
-        box.innerHTML = orders.map(o =>
-          `<div style='border-bottom:1px solid #334155;padding:8px 0;'>
-            <strong style='color:#38bdf8;'>${o.order_id} • ${o.category} - ${o.plan} (${o.price})</strong><br>
-            Channel: ${o.channel} | Status: ${o.status}<br>
-            <span style='color:#64748b;font-size:0.75rem;'>${o.time}</span>
-          </div>`
-        ).join("");
-      }
+      const box = document.getElementById("logsBox");
+      if (box.style.display === "block") { box.style.display = "none"; return; }
+      const logs = JSON.parse(localStorage.getItem("koku_store_logs") || "[]");
+      box.innerHTML = logs.length
+        ? logs.map(l => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);"><strong style="color:var(--gold-bright);">${l.orderId}</strong> • ${l.cat} — ${l.title} (${l.price})<br><span style="color:var(--muted);">${l.channel} | ${l.name || "Guest"} | ${l.time}</span></div>`).join("")
+        : "<span style='color:var(--muted);'>Abhi is browser mein koi order log nahi hai.</span>";
       box.style.display = "block";
     }
 
-    Object.entries(plans).forEach(([containerId, items]) => {
-      const root = document.getElementById(containerId);
-      items.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <h3>${item.title}</h3>
-          <div class="spec">${item.cat} • ${item.spec}</div>
-          <div class="price">${item.price}</div>
-          <div class="card-actions">
-            <button class="order-btn" type="button">Order on WP</button>
-            <button class="snap-mini-btn" type="button" title="Copy form & open Snapchat">👻</button>
-          </div>
-        `;
-        card.querySelector(".order-btn").addEventListener("click", () => autoFulfillToWhatsApp(item));
-        card.querySelector(".snap-mini-btn").addEventListener("click", () => autoFulfillToSnapchat(item));
-        root.appendChild(card);
-      });
-    });
+    renderPlans();
   </script>
 </body>
 </html>
