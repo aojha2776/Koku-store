@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOKU STORE | RDP, VPS & Live Streaming</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #1b0036, #070914 50%, #001f2b 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated Glow Background Orbs */
+    .bg-glow {
+      position: fixed;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: 0.45;
+      animation: float 8s infinite alternate ease-in-out;
+    }
+    .glow-1 { top: -80px; left: -80px; background: #a855f7; }
+    .glow-2 { bottom: -100px; right: -80px; background: #06b6d4; animation-delay: 2s; }
+
+    @keyframes float {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(30px) scale(1.1); }
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(10, 12, 28, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #00f2fe, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    .live-badge {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid #4ade80;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #facc15, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto 25px;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-wp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-snap {
+      background: linear-gradient(135deg, #fffc00, #facc15);
+      color: #000;
+      box-shadow: 0 4px 18px rgba(255, 252, 0, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    /* Section Styling */
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 40px 0 20px;
+      padding-left: 12px;
+      border-left: 4px solid #a855f7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #a855f7;
+      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.25);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: #f8fafc;
+    }
+
+    .card .spec {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 15px;
+    }
+
+    .card .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 18px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .order-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: white;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+    }
+
+    .snap-mini-btn {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fffc00, #facc15);
+      color: #000;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .snap-mini-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Contact Box */
+    .contact-box {
+      margin: 50px auto;
+      padding: 35px 25px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+    }
+
+    .contact-box h2 {
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    /* Order History Toggle */
+    .admin-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .admin-toggle {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    #orderLogs {
+      display: none;
+      max-width: 740px;
+      margin: 15px auto 0;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid #4ade80;
+      color: #e2e8f0;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">KOKU STORE</div>
+    <div class="live-badge">● KOKU IS LIVE</div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1><span>KOKU IS LIVE</span> 🔥</h1>
+    <p>Fastest Premium RDP, VPS Cloud & 24/7 Live Streaming Services. Order par tap karte hi automated fulfillment form seedha WhatsApp par open hoga.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/917413045292" target="_blank" class="btn btn-wp">💬 WhatsApp Now</a>
+      <a href="https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US" target="_blank" class="btn btn-snap">👻 Add on Snapchat</a>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- PREMIUM RDP -->
+    <h2 class="section-title">⚡ PREMIUM RDP</h2>
+    <div class="grid" id="rdpGrid"></div>
+
+    <!-- VPS CLOUD -->
+    <h2 class="section-title">☁️ VPS CLOUD</h2>
+    <div class="grid" id="vpsGrid"></div>
+
+    <!-- LIVE STREAMING SERVICE -->
+    <h2 class="section-title">🎥 LIVE STREAMING SERVICE</h2>
+    <div class="grid" id="liveGrid"></div>
+
+    <!-- Contact Section -->
+    <div class="contact-box">
+      <h2>Need Help or Custom Order?</h2>
+      <p>Direct contact karein WhatsApp ya Snapchat par — Fast Reply Guarantee!</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/917413045292" target="_blank" class="btn btn-wp">💬 Contact on WhatsApp</a>
+        <a href="https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US" target="_blank" class="btn btn-snap">👻 Contact on Snapchat</a>
+      </div>
+    </div>
+
+    <!-- Local Order Tracker -->
+    <div class="admin-section">
+      <button class="admin-toggle" onclick="toggleLogs()">📋 View Saved Orders (This Browser)</button>
+      <div id="orderLogs"></div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    © 2026 KOKU STORE • All Rights Reserved
+  </footer>
+
+  <script>
+    const WP_PHONE = "917413045292";
+    const SNAP_URL = "https://www.snapchat.com/add/koku.1136?share_id=81hLLovrqr4&locale=en-US";
+    // Optional: apna Formspree endpoint yahan daalein taaki order email/dashboard par bhi log ho
+    const FORMSPREE_ENDPOINT = "";
+
+    const plans = {
+      rdpGrid: [
+        { title: "RDP Starter", cat: "PREMIUM RDP", spec: "8GB RAM • 4 CPU Cores", price: "300₹" },
+        { title: "RDP Pro", cat: "PREMIUM RDP", spec: "16GB RAM • 6 CPU Cores", price: "400₹" },
+        { title: "RDP Ultra", cat: "PREMIUM RDP", spec: "32GB RAM • 8 CPU Cores", price: "600₹" }
+      ],
+      vpsGrid: [
+        { title: "VPS Cloud 8GB", cat: "VPS CLOUD", spec: "8GB RAM • 4 CPU Cores", price: "400₹" },
+        { title: "VPS Cloud 16GB", cat: "VPS CLOUD", spec: "16GB RAM • 6 CPU Cores", price: "599₹" },
+        { title: "VPS Cloud 32GB", cat: "VPS CLOUD", spec: "32GB RAM • 8 CPU Cores", price: "1299₹" }
+      ],
+      liveGrid: [
+        { title: "Punjabi Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "200₹" },
+        { title: "90s Hindi Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "200₹" },
+        { title: "Bhojpuri Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "200₹" },
+        { title: "Odia Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "200₹" },
+        { title: "Lofi Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "100₹" },
+        { title: "Arijit Singh Mashup Live", cat: "LIVE STREAMING SERVICE", spec: "24/7 Live Streaming Setup", price: "150₹" },
+        { title: "Birthday Party Live", cat: "LIVE STREAMING SERVICE", spec: "Custom Live Streaming Setup", price: "300₹" },
+        { title: "Masoom Sharma Live", cat: "LIVE STREAMING SERVICE", spec: "Special Live Streaming Setup", price: "500₹" }
+      ]
+    };
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
+
+    function createFulfillmentPayload(item, channel) {
+      const orderId = "KOKU-" + Date.now().toString().slice(-6);
+      const time = new Date().toLocaleString("en-IN");
+      const payload = {
+        order_id: orderId,
+        store: "KOKU STORE",
+        channel,
+        category: item.cat,
+        plan: item.title,
+        spec: item.spec,
+        price: item.price,
+        status: "AUTO_FULFILL_REQUEST",
+        source: location.href || "github-pages",
+        time
+      };
+
+      const logs = JSON.parse(localStorage.getItem("koku_auto_orders") || "[]");
+      logs.unshift(payload);
+      localStorage.setItem("koku_auto_orders", JSON.stringify(logs));
+
+      if (FORMSPREE_ENDPOINT) {
+        fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      }
+
+      const formText = [
+        "KOKU STORE - AUTO FULFILLMENT FORM",
+        `Order ID: ${orderId}`,
+        `Channel: ${channel}`,
+        `Category: ${item.cat}`,
+        `Plan: ${item.title} (${item.spec})`,
+        `Rate: ${item.price}`,
+        `Time: ${time}`,
+        "Customer Name: ",
+        "Payment Mode (UPI/Snap): ",
+        "Stream/Server Notes: "
+      ].join("\n");
+
+      return { orderId, formText };
+    }
+
+    function autoFulfillToWhatsApp(item) {
+      const { orderId, formText } = createFulfillmentPayload(item, "WhatsApp");
+      const waUrl = `https://wa.me/${WP_PHONE}?text=${encodeURIComponent(formText)}`;
+      showToast(`Form ready (${orderId}) — WhatsApp open ho raha hai...`);
+      window.location.href = waUrl;
+    }
+
+    function autoFulfillToSnapchat(item) {
+      const { orderId, formText } = createFulfillmentPayload(item, "Snapchat");
+      const goSnap = () => {
+        showToast(`Copied (${orderId}) — Snapchat open ho raha hai...`);
+        window.open(SNAP_URL, "_blank");
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(formText).then(goSnap).catch(goSnap);
+      } else {
+        goSnap();
+      }
+    }
+
+    function toggleLogs() {
+      const box = document.getElementById("orderLogs");
+      if (box.style.display === "block") {
+        box.style.display = "none";
+        return;
+      }
+      const orders = JSON.parse(localStorage.getItem("koku_auto_orders") || "[]");
+      if (orders.length === 0) {
+        box.innerHTML = "<p style='color:#94a3b8;'>Abhi tak is browser mein koi order save nahi hua hai.</p>";
+      } else {
+        box.innerHTML = orders.map(o =>
+          `<div style='border-bottom:1px solid #334155;padding:8px 0;'>
+            <strong style='color:#38bdf8;'>${o.order_id} • ${o.category} - ${o.plan} (${o.price})</strong><br>
+            Channel: ${o.channel} | Status: ${o.status}<br>
+            <span style='color:#64748b;font-size:0.75rem;'>${o.time}</span>
+          </div>`
+        ).join("");
+      }
+      box.style.display = "block";
+    }
+
+    Object.entries(plans).forEach(([containerId, items]) => {
+      const root = document.getElementById(containerId);
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${item.title}</h3>
+          <div class="spec">${item.cat} • ${item.spec}</div>
+          <div class="price">${item.price}</div>
+          <div class="card-actions">
+            <button class="order-btn" type="button">Order on WP</button>
+            <button class="snap-mini-btn" type="button" title="Copy form & open Snapchat">👻</button>
+          </div>
+        `;
+        card.querySelector(".order-btn").addEventListener("click", () => autoFulfillToWhatsApp(item));
+        card.querySelector(".snap-mini-btn").addEventListener("click", () => autoFulfillToSnapchat(item));
+        root.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
